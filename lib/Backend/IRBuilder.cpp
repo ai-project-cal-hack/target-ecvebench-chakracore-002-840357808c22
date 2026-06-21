@@ -1263,7 +1263,10 @@ IRBuilder::EnsureLoopBodyForInEnumeratorArrayOpnd()
 IR::Opnd *
 IRBuilder::BuildForInEnumeratorOpnd(uint forInLoopLevel, uint32 offset)
 {
-    Assert(forInLoopLevel < this->m_func->GetJITFunctionBody()->GetForInLoopDepth());
+    if (forInLoopLevel >= this->m_func->GetJITFunctionBody()->GetForInLoopDepth())
+    {
+        Js::Throw::FatalInternalError();
+    }
     if (this->IsLoopBody())
     {
         return IR::IndirOpnd::New(
